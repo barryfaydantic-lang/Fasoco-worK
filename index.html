@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faso Cowork · Espace de coworking</title>
+    <!-- Font Awesome (icônes) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.2s, border-color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #f8f5f0;
+            color: #2d2a24;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Thème clair (défaut) */
+        body.light-theme {
+            background: #f8f5f0;
+            color: #2d2a24;
+        }
+        body.light-theme .card,
+        body.light-theme .faq-item,
+        body.light-theme .gallery-item,
+        body.light-theme .admin-panel {
+            background: #ffffff;
+            color: #2d2a24;
+            border-color: #e0d6c8;
+        }
+        body.light-theme header,
+        body.light-theme footer {
+            background: #e6dccc;
+            color: #2d2a24;
+        }
+        body.light-theme .btn-primary {
+            background: #b68b6e;
+            color: white;
+        }
+        body.light-theme .btn-primary:hover {
+            background: #9d765b;
+        }
+
+        /* Thème sombre */
+        body.dark-theme {
+            background: #1e1b18;
+            color: #eee7df;
+        }
+        body.dark-theme .card,
+        body.dark-theme .faq-item,
+        body.dark-theme .gallery-item,
+        body.dark-theme .admin-panel {
+            background: #2b2722;
+            color: #eee7df;
+            border-color: #4d443b;
+        }
+        body.dark-theme header,
+        body.dark-theme footer {
+            background: #28231e;
+            color: #eee7df;
+        }
+        body.dark-theme .btn-primary {
+            background: #a67c5e;
+            color: #1e1b18;
+        }
+        body.dark-theme .btn-primary:hover {
+            background: #c09a7a;
+        }
+        body.dark-theme input,
+        body.dark-theme select,
+        body.dark-theme textarea {
+            background: #3a332c;
+            color: #eee7df;
+            border-color: #5f5549;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-radius: 2.5rem;
+            margin-bottom: 2.5rem;
+            background: #e6dccc;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+
+        .logo h1 {
+            font-weight: 600;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            color: #b68b6e;
+            margin-right: 8px;
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #2d2a24;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            background: rgba(255,255,255,0.4);
+        }
+        body.dark-theme .theme-toggle {
+            color: #eee7df;
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* sections */
+        section {
+            margin-bottom: 3.5rem;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 1.8rem;
+            border-left: 6px solid #b68b6e;
+            padding-left: 1.2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+            border: 1px solid #e0d6c8;
+        }
+        .card i {
+            font-size: 2.4rem;
+            color: #b68b6e;
+            margin-bottom: 0.5rem;
+        }
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .price-badge {
+            background: #b68b6e20;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.2rem;
+        }
+        .gallery-item {
+            background: #e8dfd2;
+            border-radius: 2rem;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #5f5549;
+            border: 1px solid #d6ccbe;
+        }
+
+        /* formulaire */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid #d6ccbe;
+            background: white;
+            font-size: 1rem;
+        }
+        textarea {
+            border-radius: 20px;
+            resize: vertical;
+        }
+        .btn-primary {
+            background: #b68b6e;
+            border: none;
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .btn-primary:hover {
+            background: #9d765b;
+            transform: scale(0.97);
+        }
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .flex-row .btn-primary {
+            flex: 1 1 auto;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e0d6c8;
+            cursor: pointer;
+        }
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+        .faq-answer {
+            display: none;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px dashed #ccc;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        /* admin / réservations */
+        .admin-panel {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            border: 1px solid #e0d6c8;
+        }
+        .reservation-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #ece3d8;
+        }
+        .reservation-item:last-child {
+            border-bottom: none;
+        }
+        .reservation-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+        }
+        .badge-pending {
+            background: #f1c40f30;
+            color: #7d5d0e;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+        body.dark-theme .badge-pending {
+            background: #f1c40f20;
+            color: #f3d779;
+        }
+        .badge-accepted {
+            background: #2ecc7130;
+            color: #1a6e3b;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+        body.dark-theme .badge-accepted {
+            background: #2ecc7120;
+            color: #7ddfa0;
+        }
+
+        .btn-accept {
+            background: #2e7d5e;
+            border: none;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-accept:hover {
+            background: #1f5f45;
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .payment-methods span {
+            background: #e3d7c8;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+        body.dark-theme .payment-methods span {
+            background: #3f372f;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-radius: 3rem;
+            background: #e6dccc;
+        }
+
+        /* responsive */
+        @media (max-width: 650px) {
+            header { flex-direction: column; gap: 1rem; }
+            .logo h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body class="light-theme">
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <h1><i class="fas fa-users"></i> Faso Cowork</h1>
+            <p style="font-size: 0.9rem; opacity: 0.8;">Espace de travail &amp; café</p>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+            <i class="fas fa-moon"></i> <span style="font-size: 0.9rem;">Thème</span>
+        </button>
+    </header>
+
+    <!-- ESPACES + CAFE -->
+    <section>
+        <h2><i class="fas fa-couch" style="margin-right: 12px;"></i> Nos espaces &amp; café</h2>
+        <div class="grid">
+            <div class="card"><i class="fas fa-chair"></i><h3>Espace détente</h3><p>Canapés, fauteuils, plantes, lumière naturelle.</p><span class="price-badge">Inclus</span></div>
+            <div class="card"><i class="fas fa-desktop"></i><h3>Postes de travail</h3><p>Bureaux ergonomiques, écrans 24", prises USB.</p><span class="price-badge">À partir de 1500 FCFA / jour</span></div>
+            <div class="card"><i class="fas fa-coffee"></i><h3>Café &amp; restauration</h3><p>Café, thé, pâtisseries, plats chauds.</p><span class="price-badge">Café 500 FCFA</span></div>
+        </div>
+    </section>
+
+    <!-- TARIFS REPAS / CAFE -->
+    <section>
+        <h2><i class="fas fa-utensils"></i> Tarifs café &amp; repas</h2>
+        <div class="grid">
+            <div class="card"><i class="fas fa-mug-hot"></i><h3>Expresso</h3><p>500 FCFA</p></div>
+            <div class="card"><i class="fas fa-bread-slice"></i><h3>Viennoiserie</h3><p>800 FCFA</p></div>
+            <div class="card"><i class="fas fa-bowl-food"></i><h3>Plat du jour</h3><p>2500 FCFA</p></div>
+            <div class="card"><i class="fas fa-wine-glass"></i><h3>Jus frais</h3><p>1200 FCFA</p></div>
+        </div>
+    </section>
+
+    <!-- ÉQUIPEMENTS -->
+    <section>
+        <h2><i class="fas fa-tools"></i> Équipements</h2>
+        <div class="grid">
+            <div class="card"><i class="fas fa-wifi"></i><h3>WiFi haut débit</h3><p>Fibre 1 Gbps</p></div>
+            <div class="card"><i class="fas fa-print"></i><h3>Imprimante / Scanner</h3><p>Service inclus</p></div>
+            <div class="card"><i class="fas fa-video"></i><h3>Salle de réunion</h3><p>Écran, visio, tableau</p></div>
+            <div class="card"><i class="fas fa-lock"></i><h3>Casiers sécurisés</h3><p>Disponibles sur demande</p></div>
+        </div>
+    </section>
+
+    <!-- HORAIRES & SERVICES -->
+    <section>
+        <h2><i class="far fa-clock"></i> Horaires &amp; services</h2>
+        <div class="grid">
+            <div class="card"><i class="fas fa-clock"></i><h3>Ouvert</h3><p>Lun–Ven : 8h – 20h<br>Sam : 9h – 17h</p></div>
+            <div class="card"><i class="fas fa-concierge-bell"></i><h3>Services inclus</h3><p>Accueil, nettoyage, boissons, espace détente</p></div>
+        </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section>
+        <h2><i class="fas fa-images"></i> Galerie</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><i class="fas fa-couch"></i></div>
+            <div class="gallery-item"><i class="fas fa-desktop"></i></div>
+            <div class="gallery-item"><i class="fas fa-coffee"></i></div>
+            <div class="gallery-item"><i class="fas fa-tree"></i></div>
+            <div class="gallery-item"><i class="fas fa-people-group"></i></div>
+            <div class="gallery-item"><i class="fas fa-wifi"></i></div>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE DE RÉSERVATION + CALCULATEUR -->
+    <section>
+        <h2><i class="fas fa-calendar-check"></i> Réserver &amp; calculer</h2>
+        <div class="card" style="padding: 2rem;">
+            <form id="reservationForm">
+                <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group"><input type="text" id="resName" placeholder="Nom complet" required></div>
+                    <div class="form-group"><input type="email" id="resEmail" placeholder="Email" required></div>
+                    <div class="form-group"><input type="date" id="resDate" required></div>
+                    <div class="form-group"><input type="number" id="resHours" placeholder="Nombre d'heures" min="1" value="2" required></div>
+                </div>
+                <div class="form-group"><select id="resSpace"><option value="espace classique">Espace classique</option><option value="salle réunion">Salle de réunion</option><option value="bureau privé">Bureau privé</option></select></div>
+                <div class="form-group"><textarea rows="2" placeholder="Message / besoins"></textarea></div>
+                <div class="flex-row">
+                    <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Réserver</button>
+                    <button type="button" class="btn-primary" id="calcBtn" style="background: #9d85d6;"><i class="fas fa-calculator"></i> Calculer tarif</button>
+                    <span id="calcResult" style="font-weight: 500; padding: 0.5rem 1rem; background: #70c9a7; border-radius: 40px;">0 FCFA</span>
+                </div>
+            </form>
+            <!-- Paiements -->
+            <div style="margin-top: 1.5rem; border-top: 1px solid #d6ccbe; padding-top: 1.2rem;">
+                <p><i class="fas fa-phone"></i> Paiement mobile : <strong>+226 06 60 75 28</strong> (Wave / Orange Money) · <strong>+226 06607528 +226 01 36 90 17</strong></p>
+                <div class="payment-methods">
+                    <span><i class="fab fa-wave"></i> Wave</span>
+                    <span><i class="fas fa-mobile-alt"></i> Orange Money</span>
+                    <span><i class="fas fa-university"></i> Banque : SOFIB / UBA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ INTERACTIVE -->
+    <section>
+        <h2><i class="fas fa-question-circle"></i> FAQ</h2>
+        <div id="faqContainer">
+            <div class="faq-item active"><div class="faq-question"><span>Comment réserver un espace ?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer">Utilisez le formulaire ci-dessus. Vous recevrez une confirmation par email.</div></div>
+            <div class="faq-item"><div class="faq-question"><span>Quels sont les moyens de paiement ?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer">Wave, Orange Money, virement bancaire, espèces à l’accueil.</div></div>
+            <div class="faq-item"><div class="faq-question"><span>Puis-je annuler ma réservation ?</span><i class="fas fa-chevron-down"></i></div><div class="faq-answer">Oui, jusqu'à 24h à l’avance sans frais.</div></div>
+        </div>
+    </section>
+
+    <!-- ADMIN : VOIR RÉSERVATIONS + ACCEPTER -->
+    <section>
+        <h2><i class="fas fa-user-cog"></i> Administration réservations</h2>
+        <div class="admin-panel" id="adminPanel">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1rem;">
+                <span><i class="fas fa-list-ul"></i> Demandes en attente</span>
+                <button class="btn-primary" id="refreshReservationsBtn" style="background: #5f7a6b; padding: 0.4rem 1.2rem;"><i class="fas fa-sync"></i> Actualiser</button>
+            </div>
+            <div id="reservationsList">
+                <!-- les réservations seront injectées ici -->
+                <div class="reservation-item"><div class="reservation-info"><span><strong>Moussa K.</strong></span><span>📅 2026-09-02</span><span>⏱️ 4h</span><span>🏢 Salle réunion</span><span class="badge-pending">En attente</span></div><button class="btn-accept" data-id="1">Accepter</button></div>
+                <div class="reservation-item"><div class="reservation-info"><span><strong>Aïcha D.</strong></span><span>📅 2026-09-03</span><span>⏱️ 2h</span><span>🏢 Bureau privé</span><span class="badge-pending">En attente</span></div><button class="btn-accept" data-id="2">Accepter</button></div>
+                <div class="reservation-item"><div class="reservation-info"><span><strong>Jean B.</strong></span><span>📅 2026-08-30</span><span>⏱️ 6h</span><span>🏢 Espace classique</span><span class="badge-accepted">Acceptée</span></div><span style="opacity:0.6;">✔</span></div>
+            </div>
+            <p style="margin-top: 0.8rem; font-size:0.9rem;"><i class="fas fa-info-circle"></i> Cliquez sur "Accepter" pour valider une demande.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p><i class="fas fa-map-pin"></i> Faso Cowork · Ouagadougou · <i class="fas fa-phone"></i> +226 06 60 75 28</p>
+        <p style="opacity:0.7; font-size:0.9rem;">© 2026 · Espace de coworking &amp; café</p>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ----- THEME TOGGLE -----
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const iconTheme = themeToggle.querySelector('i');
+        themeToggle.addEventListener('click', function() {
+            if (body.classList.contains('light-theme')) {
+                body.classList.remove('light-theme');
+                body.classList.add('dark-theme');
+                iconTheme.className = 'fas fa-sun';
+            } else {
+                body.classList.remove('dark-theme');
+                body.classList.add('light-theme');
+                iconTheme.className = 'fas fa-moon';
+            }
+        });
+
+        // ----- FAQ INTERACTIVE -----
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                // éviter si click sur bouton interne
+                if (e.target.closest('.btn-accept')) return;
+                this.classList.toggle('active');
+                const icon = this.querySelector('.fa-chevron-down, .fa-chevron-up');
+                if (icon) {
+                    icon.className = this.classList.contains('active') ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+                }
+            });
+        });
+
+        // ----- CALCULATEUR RÉSERVATION -----
+        const calcBtn = document.getElementById('calcBtn');
+        const calcResult = document.getElementById('calcResult');
+        const hoursInput = document.getElementById('resHours');
+        const spaceSelect = document.getElementById('resSpace');
+
+        function calculatePrice() {
+            let hours = parseInt(hoursInput.value) || 1;
+            if (hours < 1) hours = 1;
+            let baseRate = 1500; // tarif heure standard
+            const space = spaceSelect.value;
+            if (space === 'salle réunion') baseRate = 2500;
+            else if (space === 'bureau privé') baseRate = 2000;
+            const total = baseRate * hours;
+            calcResult.textContent = total + ' FCFA';
+        }
+        calcBtn.addEventListener('click', calculatePrice);
+        hoursInput.addEventListener('input', calculatePrice);
+        spaceSelect.addEventListener('change', calculatePrice);
+        // initial calculation
+        calculatePrice();
+
+        // ----- FORMULAIRE RÉSERVATION (ajout dans la liste admin) -----
+        const reservationForm = document.getElementById('reservationForm');
+        const reservationsList = document.getElementById('reservationsList');
+
+        reservationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('resName').value.trim() || 'Anonyme';
+            const date = document.getElementById('resDate').value || '2026-09-01';
+            const hours = document.getElementById('resHours').value || '2';
+            const space = document.getElementById('resSpace').value || 'Espace classique';
+            // Ajouter une nouvelle ligne dans la liste admin (en attente)
+            const newItem = document.createElement('div');
+            newItem.className = 'reservation-item';
+            newItem.innerHTML = `
+                <div class="reservation-info">
+                    <span><strong>${name}</strong></span>
+                    <span>📅 ${date}</span>
+                    <span>⏱️ ${hours}h</span>
+                    <span>🏢 ${space}</span>
+                    <span class="badge-pending">En attente</span>
+                </div>
+                <button class="btn-accept" data-id="new-${Date.now()}">Accepter</button>
+            `;
+            reservationsList.prepend(newItem);
+            // Ajouter l'événement "Accepter" sur le nouveau bouton
+            const acceptBtn = newItem.querySelector('.btn-accept');
+            acceptBtn.addEventListener('click', function() {
+                const parentItem = this.closest('.reservation-item');
+                const infoDiv = parentItem.querySelector('.reservation-info');
+                const badge = infoDiv.querySelector('.badge-pending');
+                if (badge) {
+                    badge.className = 'badge-accepted';
+                    badge.textContent = 'Acceptée';
+                }
+                this.remove(); // enlever le bouton accepter
+                // ajouter une coche
+                const checkSpan = document.createElement('span');
+                checkSpan.style.opacity = '0.6';
+                checkSpan.innerHTML = '✔';
+                parentItem.appendChild(checkSpan);
+            });
+            // Réinitialiser quelques champs
+            document.getElementById('resName').value = '';
+            document.getElementById('resEmail').value = '';
+            alert('✅ Réservation ajoutée (en attente)');
+        });
+
+        // ----- BOUTONS ACCEPTER EXISTANTS (et futurs via mutation) -----
+        function attachAcceptEvents() {
+            document.querySelectorAll('.btn-accept').forEach(btn => {
+                // éviter les doublons d'events
+                btn.removeEventListener('click', acceptHandler);
+                btn.addEventListener('click', acceptHandler);
+            });
+        }
+        function acceptHandler(e) {
+            const btn = e.currentTarget;
+            const parentItem = btn.closest('.reservation-item');
+            if (!parentItem) return;
+            const infoDiv = parentItem.querySelector('.reservation-info');
+            const badge = infoDiv.querySelector('.badge-pending');
+            if (badge) {
+                badge.className = 'badge-accepted';
+                badge.textContent = 'Acceptée';
+            }
+            btn.remove(); // enlever bouton
+            const checkSpan = document.createElement('span');
+            checkSpan.style.opacity = '0.6';
+            checkSpan.innerHTML = '✔';
+            parentItem.appendChild(checkSpan);
+        }
+
+        // Attacher aux boutons initiaux
+        attachAcceptEvents();
+
+        // Rafraîchir : ré-attacher les events (pour les boutons ajoutés dynamiquement)
+        document.getElementById('refreshReservationsBtn').addEventListener('click', function() {
+            attachAcceptEvents();
+            // petit retour visuel
+            this.innerHTML = '<i class="fas fa-check"></i> OK';
+            setTimeout(() => { this.innerHTML = '<i class="fas fa-sync"></i> Actualiser'; }, 1500);
+        });
+
+        // Surveiller les nouveaux boutons .btn-accept (si jamais)
+        const observer = new MutationObserver(() => {
+            attachAcceptEvents();
+        });
+        observer.observe(reservationsList, { childList: true, subtree: true });
+
+        // Exemple d'ajout de réservation par défaut (déjà dans le HTML)
+        // On s'assure que les boutons existants fonctionnent
+        window.addEventListener('load', function() {
+            attachAcceptEvents();
+        });
+
+    })();
+</script>
+</body>
+</html>
